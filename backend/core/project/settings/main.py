@@ -43,7 +43,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     # first-party
-    "core.apps.blueprint.apps.BlueprintConfig",
+    "core.apps.blueprints.apps.BlueprintConfig",
 ]
 
 MIDDLEWARE = [

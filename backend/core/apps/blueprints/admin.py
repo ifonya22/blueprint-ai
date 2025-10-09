@@ -1,7 +1,7 @@
 # Register your models here.
 from django.contrib import admin
 
-from core.apps.blueprint.models.blueprint import Blueprint
+from core.apps.blueprints.models.blueprint import Blueprint
 
 
 @admin.register(Blueprint)
