@@ -1,4 +1,4 @@
-from .blueprint import Blueprint
+from .blueprints import Blueprint
 
 __all__ = [
     "Blueprint",
