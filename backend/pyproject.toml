@@ -1,0 +1,91 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "django>=5.2.7",
+    "dotenv>=0.9.9",
+    "psycopg2>=2.9.10",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.17.0",
+    "pytest>=8.4.1",
+    "ruff>=0.12.7",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+exclude = ["alembic*", "tests*", "venv*", ".venv*"]
+[tool.ruff]
+line-length = 99
+indent-width = 4
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "C",      # mccabe
+    "B",      # flake8-bugbear
+    "UP",     # pyupgrade
+    "SIM",    # flake8-simplify
+    "TCH",    # flake8-type-checking
+    "RUF",    # ruff-specific rules
+    "PTH",    # flake8-use-pathlib
+    "PL",     # pylint
+    "PERF",   # perflint
+    "TRY",    # tryceratops
+    "A",      # flake8-builtins
+    "C4",     # flake8-comprehensions
+    "DTZ",    # flake8-datetimez
+    "EXE",    # flake8-executable
+    "G",      # flake8-logging-format
+    "ICN",    # flake8-import-conventions
+    "ISC",    # flake8-implicit-str-concat
+    "NPY",    # NumPy-specific rules
+    "PD",     # pandas-vet
+    "PGH",    # pygrep-hooks
+    "PIE",    # flake8-pie
+    "PYI",    # flake8-pyi
+    "RET",    # flake8-return
+    "SLF",    # flake8-self
+    "T20",    # flake8-print
+    "YTT",    # flake8-2020
+]
+
+extend-ignore = [
+    "PLR0913",  # Too many arguments
+    "PLR0911",  # Too many return statements
+    "PLR0915",  # Too many statements
+    "RUF001",
+    "RUF003",
+    "B008",
+    "TRY300",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]  # Unused imports in __init__.py
+"tests/**/*" = [
+    "S101",     # Use of assert
+    "SLF001",   # Private member access
+    "T201",     # print statements
+]
+
+[tool.ruff.lint.flake8-builtins]
+builtins-ignorelist = ["id", "type", "all"]
+
+[tool.ruff.lint.pylint]
+max-args = 10
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
